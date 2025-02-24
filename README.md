@@ -47,6 +47,8 @@ Repository for recording my 100 Days CSS effects in different ways.
 
 #### Day38
 
+<img title="Day38" style="width: 150px" src="./_results/Day38-display.gif">
+
 #### Day39
 
 #### Day40

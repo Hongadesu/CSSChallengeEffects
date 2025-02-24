@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day38</title>
+    <style>
+      /* Basic Settings */
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        align-content: center;
+      }
+
+      .ctr {
+        width: 400px;
+        height: 400px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 5px;
+      }
+
+      /* Day38 Styles */
+      :root {
+        --graph-h: 80px;
+        --graph-w: calc(1.732 * 40px);
+      }
+
+      .ctr {
+        position: relative;
+        background: #9b59b6;
+      }
+
+      .ctr > input {
+        display: none;
+      }
+
+      .outer,
+      .inner {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transition: all 0.5s;
+        cursor: pointer;
+      }
+
+      .inner {
+        background: #fff;
+        transform: scale(0);
+      }
+
+      .graph {
+        position: absolute;
+        top: calc(50% - 0.5 * var(--graph-h));
+        left: calc(50% - 0.5 * var(--graph-w));
+        width: var(--graph-w);
+        height: var(--graph-h);
+        clip-path: polygon(
+          50% 0,
+          100% calc(0.25 * var(--graph-h)),
+          100% calc(0.75 * var(--graph-h)),
+          50% 100%,
+          0 calc(0.75 * var(--graph-h)),
+          0 calc(0.25 * var(--graph-h))
+        );
+
+        & > .l,
+        & > .r {
+          --2r: calc(0.9 * var(--graph-h));
+          width: var(--2r);
+          height: var(--2r);
+          border-radius: 50%;
+          position: absolute;
+          top: calc(50% - 0.5 * var(--2r));
+        }
+
+        & > .l {
+          left: calc(-0.9 * var(--2r));
+        }
+
+        & > .r {
+          right: calc(-0.9 * var(--2r));
+        }
+      }
+
+      .outer > .graph {
+        background: #fff;
+
+        & > .l,
+        & > .r {
+          background: #9b59b6;
+        }
+      }
+
+      .inner > .graph {
+        background: #9b59b6;
+
+        & > .l,
+        & > .r {
+          background: #fff;
+        }
+      }
+
+      .ctr > input:checked ~ .outer {
+        transform: scale(8);
+      }
+
+      .ctr > input:checked ~ .inner {
+        transform: scale(1);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 400 * 400 ctr canvas -->
+    <div class="ctr">
+      <input type="checkbox" id="switch" />
+      <label class="outer" for="switch">
+        <div class="graph">
+          <div class="l"></div>
+          <div class="r"></div>
+        </div>
+      </label>
+      <label class="inner" for="switch">
+        <div class="graph">
+          <div class="l"></div>
+          <div class="r"></div>
+        </div>
+      </label>
+    </div>
+  </body>
+</html>
