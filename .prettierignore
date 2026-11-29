@@ -5,3 +5,6 @@ pnpm-lock.yaml
 .gitignore
 *.md
 *.json
+
+# Templates follow the Mustache syntax should not be modified by Prettier.
+Vallina/**/*.html

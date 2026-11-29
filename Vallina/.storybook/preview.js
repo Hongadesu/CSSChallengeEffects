@@ -1,3 +1,5 @@
+import '../src/style.css';
+
 /** @type { import('@storybook/html-vite').Preview } */
 const preview = {
   parameters: {
