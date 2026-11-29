@@ -1,5 +1,5 @@
 /* Day26 Styles */
-:root {
+:host {
   --card-w: 240px;
   --card-h: 150px;
   font-family: 'Open Sans', Helvetica, sans-serif;

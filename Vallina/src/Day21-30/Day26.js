@@ -1,7 +1,8 @@
 import Mustache from 'mustache';
 
 import template from './Day26.html?raw';
-import './Day26.css';
+import css from './Day26.css?inline';
+import { createWrappedElement } from '../container.js';
 
 /**
  * Card Item data structure
@@ -19,16 +20,19 @@ import './Day26.css';
 /**
  * Day 26 Component
  * @param {CreateDay26Args} [args] - Component Input
- * @returns {string} Component html string
+ * @returns {HTMLDivElement} Component host element
  */
 export const createDay26 = (args) => {
   const { cards = [] } = args ?? {};
 
   const cardsFragment = createCards(cards);
 
-  return Mustache.render(template, {
-    cardsFragment,
-  });
+  return createWrappedElement(
+    Mustache.render(template, {
+      cardsFragment,
+    }),
+    css,
+  );
 };
 
 /**
@@ -57,12 +61,13 @@ function createCards(cards) {
 
 /**
  * Attaches click event listeners to toggle card states.
- * @param {HTMLElement} root - Root container element holding `.card` and `.card-btn` elements
+ * @param {HTMLElement} root - Host element containing the component shadow root
  * @returns {HTMLElement} The passed-in root element
  */
 export function onMounted(root) {
-  const cardBtns = root.querySelectorAll('.card-btn');
-  const cards = root.querySelectorAll('.card');
+  const scope = root.shadowRoot ?? root;
+  const cardBtns = scope.querySelectorAll('.card-btn');
+  const cards = scope.querySelectorAll('.card');
   const len = cardBtns.length;
   for (let i = 0; i < len; i++) {
     cardBtns[i].onclick = () => {

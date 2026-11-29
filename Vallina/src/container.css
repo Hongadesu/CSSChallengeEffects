@@ -1,7 +1,12 @@
+:host,
 .ctr {
   width: 400px;
   height: 400px;
   margin: 0 auto;
   overflow: hidden;
   border-radius: 5px;
+}
+
+:host {
+  display: block;
 }

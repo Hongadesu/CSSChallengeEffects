@@ -1,4 +1,3 @@
-import { createWrappedElement } from '../container';
 import { createDay26, onMounted } from './Day26.js';
 
 export default {
@@ -26,9 +25,5 @@ export const Basic = {
       },
     ],
   },
-  render: (args) => {
-    let root = createWrappedElement(createDay26(args), true);
-    root = onMounted(root);
-    return root;
-  },
+  render: (args) => onMounted(createDay26(args)),
 };
