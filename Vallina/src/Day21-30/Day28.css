@@ -1,0 +1,169 @@
+/* Day28 Styles */
+:host {
+  --ctr-h: 400px;
+  --ctr-w: 400px;
+  --bell-w: 50px;
+  --bell-h: 54px;
+  --wave-size: 100px;
+}
+
+.ctr {
+  background: #dd3c54;
+  position: relative;
+}
+
+.bell {
+  position: absolute;
+  width: var(--bell-w);
+  height: var(--bell-h);
+  top: calc(50% - 0.5 * var(--bell-h));
+  left: calc(50% - 0.5 * var(--bell-w));
+  z-index: 6;
+
+  transform: rotate(0);
+  transform-origin: 50% 0;
+  animation: bell-ring 2s ease infinite;
+
+  & > svg {
+    fill: #fff;
+  }
+}
+
+.wave {
+  width: var(--wave-size);
+  height: var(--wave-size);
+  border-style: solid;
+  border-color: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: calc(50% - 0.5 * var(--wave-size));
+  left: calc(50% - 0.5 * var(--wave-size));
+
+  z-index: 1;
+  border-width: 0px;
+
+  &.wave1 {
+    animation: wave1 2s ease-out infinite forwards;
+  }
+
+  &.wave2 {
+    animation: wave2 2s ease-out infinite forwards;
+  }
+
+  &.wave3 {
+    animation: wave3 2s ease-out infinite forwards;
+  }
+}
+
+.mask {
+  width: var(--ctr-w);
+  height: var(--ctr-h);
+  background: #dd3c54;
+  position: absolute;
+  z-index: 4;
+
+  &.upMask {
+    top: 0;
+    left: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 50%, 0 0);
+  }
+
+  &.downMask {
+    bottom: 0;
+    left: 0;
+    clip-path: polygon(0 100%, 50% 50%, 100% 100%, 0 100%);
+  }
+}
+
+/* 
+ * 只搖動 50% 的時間區間
+ * 另外 50% 不搖動。
+ */
+@keyframes bell-ring {
+  /* Intense shaking, default 10deg */
+  0%,
+  15% {
+    transform: rotate(10deg);
+  }
+  10%,
+  25% {
+    transform: rotate(-10deg);
+  }
+  /* Light shaking, default 5deg */
+  30% {
+    transform: rotate(5deg);
+  }
+  40% {
+    transform: rotate(-5deg);
+  }
+  50%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* 
+ * 波紋統一撥放 50% 的變化時間區間
+ */
+@keyframes wave1 {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+    border-width: 2px;
+  }
+
+  50%,
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+    border-width: 4px;
+  }
+}
+
+/* 
+ * 這邊利用 wave 的連續 (9 -> 10) keyframe 模擬了
+ * 延遲撥放的機制。
+ */
+@keyframes wave2 {
+  0%,
+  9% {
+    transform: scale(1);
+    opacity: 0;
+    border-width: 2px;
+  }
+
+  10% {
+    transform: scale(1);
+    opacity: 1;
+    border-width: 2px;
+  }
+
+  60%,
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+    border-width: 4px;
+  }
+}
+
+@keyframes wave3 {
+  0%,
+  19% {
+    transform: scale(1);
+    opacity: 0;
+    border-width: 2px;
+  }
+
+  20% {
+    transform: scale(1);
+    opacity: 1;
+    border-width: 2px;
+  }
+
+  70%,
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+    border-width: 4px;
+  }
+}

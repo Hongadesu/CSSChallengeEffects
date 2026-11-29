@@ -1,7 +1,7 @@
 import { createDay26, onMounted } from './Day26.js';
 
 export default {
-  title: 'Day21_30/Day26',
+  title: 'Day21-30/Day26',
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
