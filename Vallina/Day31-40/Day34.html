@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -52,7 +52,9 @@
         fill: rgba(255, 255, 255, var(--opacity));
         stroke: #fff;
         stroke-width: var(--stroke-w-init);
-        animation: stroke-fill 2s linear both, bg-fill 2s linear both;
+        animation:
+          stroke-fill 2s linear both,
+          bg-fill 2s linear both;
 
         /* 這邊調整每個 stroke-dasharray 的部分讓 stroke 被整條填滿，
         最後可以取 stroke-dasharray 最大值做動畫 */
@@ -71,7 +73,9 @@
           transform-origin: -30px 30px;
           stroke-dasharray: 785;
           stroke-dashoffset: 0;
-          animation: stroke-fill 2s linear both, bg-fill 2s linear both,
+          animation:
+            stroke-fill 2s linear both,
+            bg-fill 2s linear both,
             flip 2s linear both;
         }
 

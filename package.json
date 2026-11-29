@@ -1,0 +1,22 @@
+{
+  "name": "css-challenge-effects",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Repository for recording my 100 Days CSS effects in different ways.",
+  "author": "Hongadesu",
+  "license": "MIT",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "dev:vanilla": "pnpm --filter @css-challenge-effects/vallina storybook",
+    "dev:react": "pnpm --filter @css-challenge-effects/react storybook",
+    "dev:vue": "pnpm --filter @css-challenge-effects/vue storybook",
+    "build:vanilla": "pnpm --filter @css-challenge-effects/vanilla run build-storybook",
+    "build:react": "pnpm --filter @css-challenge-effects/react run build-storybook",
+    "build:vue": "pnpm --filter @css-challenge-effects/vue run build-storybook"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
+}

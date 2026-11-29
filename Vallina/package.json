@@ -1,0 +1,17 @@
+{
+  "name": "@css-challenge-effects/vallina",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Hongadesu",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "devDependencies": {
+    "@storybook/html-vite": "^10.6.7",
+    "mustache": "^4.2.0",
+    "storybook": "^10.6.7"
+  }
+}

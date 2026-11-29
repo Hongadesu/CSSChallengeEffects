@@ -1,0 +1,10 @@
+{
+  "name": "@css-challenge-effects/styles",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Hongadesu",
+  "license": "MIT",
+  "exports": {
+    "./periwinkle.css": "./periwinkle.css"
+  }
+}
