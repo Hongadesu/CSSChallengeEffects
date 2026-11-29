@@ -10,3 +10,9 @@
 :host {
   display: block;
 }
+
+:host *,
+:host *::after,
+:host *::before {
+  box-sizing: border-box;
+}
