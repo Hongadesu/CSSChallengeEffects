@@ -1,3 +1,122 @@
+<style>
+  /* layout part */
+  .ctr {
+    --decay-factor: 0.6;
+    --ball-size: 40px;
+  }
+
+  .bg {
+    height: 68%;
+    background-color: #9b59b6;
+    position: relative;
+  }
+
+  .floor {
+    height: 32%;
+    background-color: #49627c;
+  }
+
+  .ball-x {
+    height: var(--ball-size);
+    width: var(--ball-size);
+    border-radius: 50%;
+    position: absolute;
+    top: 230px;
+    right: calc(var(--ball-size) * -1);
+  }
+
+  .ball-y-down,
+  .ball-y-up,
+  .ball {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ball {
+    background-color: #fff;
+    border-radius: 50%;
+  }
+
+  /* animation part */
+
+  .ball-x {
+    animation: x 3s ease-out infinite;
+  }
+
+  .ball-y-up {
+    animation: y-up 3s cubic-bezier(0, 0, 0.38, 1) infinite;
+  }
+
+  .ball-y-down {
+    animation: y-down 3s cubic-bezier(0.38, 0, 1, 1) infinite;
+  }
+
+  @keyframes x {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-460px);
+    }
+  }
+
+  /*
+  關鍵在於分成三個 element 去個別控制 transform ，
+  疊加位置結果。
+
+  | 時間 | ball-y-up | ball-y-down | 最終位置 |
+  | --- | ---: | ---: | ---: |
+  | 0% | 0 | -200 | -200 |
+  | 20% | 0 | 0 | 0 |
+  | 35% | -105 | 0 | -105 |
+  | 50% | -105 | 105 | 0 |
+  | 65% | -168 | 105 | -63 |
+  | 80% | -168 | 168 | 0 |
+  | 95% | -190 | 168 | -22 |
+  | 100% | -190 | 190 | 0 |
+  */
+
+  @keyframes y-down {
+    0% {
+      transform: translateY(-200px);
+    }
+    20%,
+    35% {
+      transform: translateY(0);
+    }
+    50%,
+    65% {
+      transform: translateY(105px);
+    }
+    80%,
+    95% {
+      transform: translateY(168px);
+    }
+    100% {
+      transform: translateY(190px);
+    }
+  }
+
+  @keyframes y-up {
+    0%,
+    20% {
+      transform: translateY(0);
+    }
+    35%,
+    50% {
+      transform: translateY(-105px);
+    }
+    65%,
+    80% {
+      transform: translateY(-168px);
+    }
+    90%,
+    100% {
+      transform: translateY(-190px);
+    }
+  }
+</style>
+
 <div class="ctr">
   <div class="bg">
     <div class="ball-x">

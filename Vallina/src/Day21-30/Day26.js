@@ -1,7 +1,6 @@
 import Mustache from 'mustache';
 
 import template from './Day26.html?raw';
-import css from './Day26.css?inline';
 import { createWrappedElement } from '../container.js';
 
 /**
@@ -31,7 +30,6 @@ export const createDay26 = (args) => {
     Mustache.render(template, {
       cardsFragment,
     }),
-    css,
   );
 };
 
