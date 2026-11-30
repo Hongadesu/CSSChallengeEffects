@@ -1,0 +1,77 @@
+<style>
+  @font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-stretch: 100%;
+    src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4taVIGxA.woff2) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+
+  .ctr {
+    --button-h: 3rem;
+    --button-w: 100px;
+    background-color: #bdcedb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .button {
+    display: block;
+    position: relative;
+    height: var(--button-h);
+    width: var(--button-w);
+    border-radius: calc(0.5 * var(--button-h));
+    font-family: "Open Sans", Helvetica, sans-serif;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: all 0.5s ease-in-out;
+    transform: translateX(0);
+    box-shadow: 4px 8px 12px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  .front, .back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .front {
+    z-index: 1;
+    background-color: #fff;
+    color: #34495E;
+    border-radius: calc(0.5 * var(--button-h));
+    backface-visibility: hidden;
+  }
+
+  .back {
+    z-index: -1;
+    border: 2px #fff solid;
+    background-color: #64c760;
+    color: #fff;
+    border-radius: calc(0.5 * var(--button-h));
+    transform: rotateX(180deg);
+  }
+
+  #send-button {
+    display: none;
+  }
+
+  .button:has([type="checkbox"]:checked) {
+    transform: rotateX(180deg);
+    box-shadow: 4px -8px 12px 0 rgba(0, 0, 0, 0.1);
+  }
+</style>
+
+<div class="ctr">
+  <label class="button" for="send-button">
+    <input type="checkbox" name="send-action" id="send-button">
+    <span class="front">send</span>
+    <span class="back">done</span>
+  </label>
+</div>
