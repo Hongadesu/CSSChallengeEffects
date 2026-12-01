@@ -1,0 +1,54 @@
+<style>
+  .ctr {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 400px;
+    height: 400px;
+    margin-top: -200px;
+    margin-left: -200px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: #1E3242;
+  }
+
+  .warp {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    top: 100px;
+    left: 100px;
+  }
+
+  .ring {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    animation: ring 4s cubic-bezier(.98, .02, .97, .12) infinite;
+  }
+
+  .stripe {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    top: 90px;
+    left: 99px;
+    background: #C3DCEC;
+  }
+
+  @keyframes ring {
+    0% {
+      transform: scale(0);
+      opacity: 0.1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: scale(4);
+      opacity: 1;
+    }
+  }
+</style>
+
+<div class="ctr">{{ &warp }}</div>
